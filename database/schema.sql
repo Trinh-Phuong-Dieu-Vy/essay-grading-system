@@ -48,3 +48,26 @@ CREATE TABLE IF NOT EXISTS submissions (
     uploaded_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (assignment_id) REFERENCES assignments(id) ON DELETE CASCADE
 );
+
+CREATE TABLE IF NOT EXISTS plagiarism_results (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    assignment_id INT NOT NULL,
+    submission_1_id INT NOT NULL,
+    submission_2_id INT NULL,
+    compare_type VARCHAR(50) NOT NULL, -- 'STUDENT_VS_STUDENT' hoặc 'STUDENT_VS_SAMPLE'
+    similarity_rate FLOAT NOT NULL,
+    matched_segments LONGTEXT,
+    checked_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (assignment_id) REFERENCES assignments(id) ON DELETE CASCADE,
+    FOREIGN KEY (submission_1_id) REFERENCES submissions(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS grading_results (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    submission_id INT NOT NULL UNIQUE,
+    total_score FLOAT NOT NULL,
+    idea_breakdown LONGTEXT NOT NULL, -- Lưu chuỗi JSON giải thích điểm từng ý
+    lecturer_comment TEXT,
+    graded_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    FOREIGN KEY (submission_id) REFERENCES submissions(id) ON DELETE CASCADE
+);
