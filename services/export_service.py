@@ -41,28 +41,39 @@ class ExportService:
         pdf = FPDF()
         pdf.set_auto_page_break(auto=True, margin=10)
         pdf.add_page()
-        pdf.set_font("Helvetica", "B", 14)
+        pdf.add_font("ArialVN", "", r"C:\Windows\Fonts\arial.ttf")
+        pdf.add_font("ArialVN", "B", r"C:\Windows\Fonts\arialbd.ttf")
+
+        pdf.set_font("ArialVN", "B", 14)
         pdf.cell(0, 10, title, ln=True)
         pdf.ln(2)
 
-        pdf.set_font("Helvetica", "B", 9)
-        col_widths = [26, 48, 26, 34, 56]
+        pdf.set_font("ArialVN", "B", 9)
+        # Tổng độ rộng trang A4 (trừ lề 10mm mỗi bên) là 190mm
+        col_widths = [48, 34, 16, 22, 70]
         headers = ["Ma SV", "Ho Ten", "Diem", "Dao Van (%)", "Nhan Xet"]
         for w, h in zip(col_widths, headers):
             pdf.cell(w, 8, h, border=1)
         pdf.ln()
 
-        pdf.set_font("Helvetica", "", 8)
+        pdf.set_font("ArialVN", "", 8)
         for _, row in df.iterrows():
+            diem = row.get("Điểm Tổng Kết", "")
+            dao_van = row.get("Tỷ Lệ Đạo Văn (%)", "")
+            
+            # Làm tròn 2 chữ số thập phân nếu là số
+            diem_str = f"{float(diem):.2f}" if str(diem) != "" else ""
+            dao_van_str = f"{float(dao_van):.2f}" if str(dao_van) != "" else ""
+
             values = [
-                str(row.get("Mã Sinh Viên", "")),
-                str(row.get("Họ và Tên", "")),
-                str(row.get("Điểm Tổng Kết", "")),
-                str(row.get("Tỷ Lệ Đạo Văn (%)", "")),
-                str(row.get("Nhận Xét", "")),
+                str(row.get("Mã Sinh Viên", ""))[:26],
+                str(row.get("Họ và Tên", ""))[:18],
+                diem_str,
+                dao_van_str,
+                str(row.get("Nhận Xét", ""))[:42],
             ]
             for w, val in zip(col_widths, values):
-                pdf.cell(w, 8, val[:32], border=1)
+                pdf.cell(w, 8, val, border=1)
             pdf.ln()
 
         out = pdf.output()
