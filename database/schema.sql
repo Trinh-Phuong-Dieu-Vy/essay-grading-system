@@ -25,6 +25,7 @@ CREATE TABLE IF NOT EXISTS assignments (
     title VARCHAR(200) NOT NULL,
     question_text LONGTEXT NOT NULL,
     sample_answer LONGTEXT NOT NULL,
+    plagiarism_threshold FLOAT DEFAULT 50.0,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (course_id) REFERENCES courses(id) ON DELETE CASCADE
 );
@@ -45,6 +46,8 @@ CREATE TABLE IF NOT EXISTS submissions (
     student_name VARCHAR(100) NOT NULL,
     file_name VARCHAR(255) NOT NULL,
     extracted_text LONGTEXT NOT NULL,
+    student_email VARCHAR(150) DEFAULT NULL,
+    is_emailed TINYINT(1) DEFAULT 0,
     uploaded_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (assignment_id) REFERENCES assignments(id) ON DELETE CASCADE
 );
