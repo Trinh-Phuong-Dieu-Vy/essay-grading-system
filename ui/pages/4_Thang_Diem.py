@@ -7,6 +7,10 @@ from services.rubric_service import RubricService
 from services.assignment_service import AssignmentService
 
 st.set_page_config(page_title="Thiết Lập Thang Điểm", page_icon="⚖️", layout="wide")
+
+from utils.auth_guard import enforce_auth
+enforce_auth()
+
 st.title("⚖️ Thiết Lập Thang Điểm & Trọng Số Từng Ý")
 
 assign_service = AssignmentService()

@@ -5,6 +5,10 @@ from services.assignment_service import AssignmentService
 from services.export_service import ExportService
 
 st.set_page_config(page_title="Xuất Bảng Điểm & Báo Cáo", page_icon="📥", layout="wide")
+
+from utils.auth_guard import enforce_auth
+enforce_auth()
+
 st.title("📥 Xuất Bảng Điểm & Báo Cáo Tỷ Lệ Đạo Văn")
 
 assign_sv = AssignmentService()

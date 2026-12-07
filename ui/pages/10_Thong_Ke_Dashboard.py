@@ -8,6 +8,10 @@ from services.assignment_service import AssignmentService
 from services.dashboard_service import DashboardService
 
 st.set_page_config(page_title="Dashboard Thống Kê", page_icon="📊", layout="wide")
+
+from utils.auth_guard import enforce_auth
+enforce_auth()
+
 st.title("📊 Dashboard Thống Kê Phổ Điểm & Đạo Văn")
 
 assign_sv = AssignmentService()

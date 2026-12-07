@@ -4,6 +4,10 @@ import streamlit as st
 from services.validation_service import ValidationService
 
 st.set_page_config(page_title="Kiểm Tra File Đầu Vào", page_icon="🛡️", layout="wide")
+
+from utils.auth_guard import enforce_auth
+enforce_auth()
+
 st.title("🛡️ Kiểm Tra Định Dạng & Tính Hợp Lệ File Bài Làm")
 
 validator = ValidationService()

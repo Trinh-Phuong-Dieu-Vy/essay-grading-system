@@ -5,6 +5,10 @@ from services.assignment_service import AssignmentService
 from services.email_service import EmailService
 
 st.set_page_config(page_title="Gửi Email Thông Báo Điểm", page_icon="📧", layout="wide")
+
+from utils.auth_guard import enforce_auth
+enforce_auth()
+
 st.title("Tự Động Gửi Email Thông Báo Điểm")
 
 assign_service = AssignmentService()

@@ -5,6 +5,10 @@ import pandas as pd
 from services.history_service import HistoryService
 
 st.set_page_config(page_title="Tra Cứu & Lịch Sử Chấm", page_icon="🔎", layout="wide")
+
+from utils.auth_guard import enforce_auth
+enforce_auth()
+
 st.title("🔎 Tra Cứu Bài Làm & Lịch Sử Đợt Chấm")
 
 history_sv = HistoryService()
