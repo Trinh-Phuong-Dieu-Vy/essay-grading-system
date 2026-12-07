@@ -8,6 +8,10 @@ from services.grading_service import GradingService
 from services.compare_service import CompareService
 
 st.set_page_config(page_title="Kiểm Tra Đạo Văn & Chấm Tự Động", page_icon="🤖", layout="wide")
+
+from utils.auth_guard import enforce_auth
+enforce_auth()
+
 st.title("🤖 Kiểm Tra Đạo Văn & Chấm Điểm Tự Động")
 
 assign_service = AssignmentService()

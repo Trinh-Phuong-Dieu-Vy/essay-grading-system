@@ -7,6 +7,10 @@ from services.course_service import CourseService
 from services.export_batch_service import ExportBatchService
 
 st.set_page_config(page_title="Xuất Dữ Liệu Đợt Chấm", page_icon="📦", layout="wide")
+
+from utils.auth_guard import enforce_auth
+enforce_auth()
+
 st.title("📦 Xuất Toàn Bộ Dữ Liệu Đợt Chấm")
 
 course_service = CourseService()
