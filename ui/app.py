@@ -80,6 +80,7 @@ pages = {
     ],
     "Dành Cho Sinh Viên": [
         st.Page("pages/16_Cong_Sinh_Vien.py", title="Cổng tra cứu sinh viên", icon="🎓"),
+        st.Page("pages/17_Gui_Phuc_Khao.py", title="Gửi yêu cầu phúc khảo", icon="📩"),
     ]
 }
 
