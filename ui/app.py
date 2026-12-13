@@ -3,13 +3,75 @@ import streamlit as st
 st.set_page_config(
     page_title="Hệ Thống Kiểm Tra Đạo Văn & Chấm Tự Luận",
     page_icon="🎓",
-    layout="wide"
+    layout="wide",
+    initial_sidebar_state="expanded"
 )
 
-st.title("🎓 Hệ Thống Kiểm Tra Đạo Văn & Chấm Điểm Tự Luận Tự Động")
+# --- 1. CSS LÀM ĐẸP THANH SIDEBAR & MENU ---
+st.markdown("""
+    <style>
+    /* Nền sidebar hiện đại */
+    section[data-testid="stSidebar"] {
+        background-color: #F1F5F9;
+        border-right: 1px solid #E2E8F0;
+    }
+    /* Tiêu đề các nhóm menu */
+    section[data-testid="stSidebar"] [data-testid="stNavSectionHeader"] {
+        font-weight: 700;
+        color: #1E3A8A;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        margin-top: 12px;
+    }
+    /* Hiệu ứng bo góc & hover cho từng mục menu */
+    section[data-testid="stSidebar"] a[data-testid="stSidebarNavLink"] {
+        border-radius: 8px;
+        margin: 2px 8px;
+        padding: 8px 12px;
+        transition: all 0.2s ease;
+    }
+    section[data-testid="stSidebar"] a[data-testid="stSidebarNavLink"]:hover {
+        background-color: #DBEAFE;
+        color: #1D4ED8;
+    }
+    /* Mục đang được chọn */
+    section[data-testid="stSidebar"] a[data-testid="stSidebarNavLink"][aria-current="page"] {
+        background-color: #2563EB;
+        color: #FFFFFF !important;
+        font-weight: 600;
+        box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25);
+    }
+    section[data-testid="stSidebar"] a[data-testid="stSidebarNavLink"][aria-current="page"] span {
+        color: #FFFFFF !important;
+    }
+    </style>
+""", unsafe_allow_html=True)
 
-if "user_id" in st.session_state:
-    st.success(f"👋 Xin chào giảng viên: **{st.session_state['user_name']}**")
-    st.info("👈 Vui lòng chọn các chức năng tương ứng ở thanh menu bên trái.")
-else:
-    st.warning("⚠️ Bạn chưa đăng nhập. Vui lòng chọn trang **1_Tai_Khoan** ở thanh menu bên trái để đăng nhập hoặc đăng ký!")
+
+# --- 3. CẤU HÌNH GOM NHÓM MENU CÓ ICON & TIẾNG VIỆT CÓ DẤU ---
+pages = {
+    "Tổng Quan": [
+        st.Page("pages/0_Trang_Chu.py", title="Trang chủ", icon="🏠", default=True),
+        st.Page("pages/1_Tai_Khoan.py", title="Tài khoản giảng viên", icon="👤"),
+        st.Page("pages/10_Thong_Ke_Dashboard.py", title="Thống kê Dashboard", icon="📊"),
+    ],
+    "Quản Lý Đề & Bài Làm": [
+        st.Page("pages/2_Dot_Cham.py", title="Đợt chấm & Môn học", icon="📚"),
+        st.Page("pages/3_De_Va_Dap_An.py", title="Đề thi & Đáp án mẫu", icon="📝"),
+        st.Page("pages/4_Thang_Diem.py", title="Cấu hình thang điểm", icon="⚖️"),
+        st.Page("pages/5_Nop_Bai_Hang_Loat.py", title="Nộp bài hàng loạt", icon="📤"),
+    ],
+    "Chấm Điểm & Đạo Văn": [
+        st.Page("pages/7_Kiem_Tra_Dau_Vao.py", title="Kiểm tra file đầu vào", icon="🛡️"),
+        st.Page("pages/6_Doi_Chieu_Chi_Tiet.py", title="Đối chiếu đạo văn", icon="🔍"),
+        st.Page("pages/8_Chi_Tiet_Cham_Diem.py", title="Chấm điểm tự động", icon="✍️"),
+        st.Page("pages/9_Lich_Su_Tra_Cuu.py", title="Lịch sử tra cứu", icon="🕒"),
+    ],
+    "Báo Cáo": [
+        st.Page("pages/11_Xuat_Bao_Cao.py", title="Xuất bảng điểm & Báo cáo", icon="📥"),
+    ]
+}
+
+pg = st.navigation(pages)
+pg.run()

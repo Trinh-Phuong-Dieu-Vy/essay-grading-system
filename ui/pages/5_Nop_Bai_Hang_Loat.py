@@ -6,7 +6,7 @@ from services.file_parser import extract_text_from_docx
 from services.submission_service import SubmissionService
 from services.assignment_service import AssignmentService
 
-st.set_page_config(page_title="Tải Bài Làm Hàng Loạt", page_icon="📂", layout="wide")
+#st.set_page_config(page_title="Tải Bài Làm Hàng Loạt", page_icon="📂", layout="wide")
 st.title("📂 Tải Lên Hàng Loạt Bài Làm Tự Luận (.docx)")
 
 assign_service = AssignmentService()

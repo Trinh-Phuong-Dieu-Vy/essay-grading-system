@@ -8,7 +8,7 @@ from services.assignment_service import AssignmentService
 from services.submission_service import SubmissionService
 from database.db_helper import DbHelper
 
-st.set_page_config(page_title="Tải Đề Thi, Đáp Án & Bài Làm", page_icon="📝", layout="wide")
+#st.set_page_config(page_title="Tải Đề Thi, Đáp Án & Bài Làm", page_icon="📝", layout="wide")
 st.title("📝 Quản Lý & Tải Lên Đề Thi, Đáp Án Mẫu, Bài Làm Sinh Viên")
 
 assign_service = AssignmentService()

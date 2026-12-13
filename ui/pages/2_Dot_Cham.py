@@ -3,7 +3,7 @@ sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "../..")
 import streamlit as st
 from services.course_service import CourseService
 
-st.set_page_config(page_title="Quản Lý Đợt Chấm", page_icon="📚", layout="wide")
+#st.set_page_config(page_title="Quản Lý Đợt Chấm", page_icon="📚", layout="wide")
 st.title("📚 Quản Lý Môn Học / Đợt Chấm Riêng Biệt")
 lecturer_id = st.session_state.get("user_id", 1)
 service = CourseService()

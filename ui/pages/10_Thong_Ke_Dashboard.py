@@ -7,7 +7,7 @@ import streamlit as st
 from services.assignment_service import AssignmentService
 from services.dashboard_service import DashboardService
 
-st.set_page_config(page_title="Dashboard Thống Kê", page_icon="📊", layout="wide")
+#st.set_page_config(page_title="Dashboard Thống Kê", page_icon="📊", layout="wide")
 st.title("📊 Dashboard Thống Kê Phổ Điểm & Đạo Văn")
 
 assign_sv = AssignmentService()
