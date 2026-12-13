@@ -69,6 +69,7 @@ pages = {
         st.Page("pages/12_Bieu_Do_Heatmap.py", title="Biểu đồ nhiệt Heatmap", icon="🔥"),
         st.Page("pages/8_Chi_Tiet_Cham_Diem.py", title="Chấm điểm tự động", icon="✍️"),
         st.Page("pages/9_Lich_Su_Tra_Cuu.py", title="Lịch sử tra cứu", icon="🕒"),
+        st.Page("pages/18_Doi_Chieu_Lien_Ky.py", title="Đối chiếu đạo văn liên kỳ", icon="🕰️"),
     ],
     "Báo Cáo & Hệ Thống": [
         st.Page("pages/10_Gui_Email_Ket_Qua.py", title="Gửi Email kết quả", icon="📧"),
@@ -76,6 +77,9 @@ pages = {
         st.Page("pages/13_Xuat_Du_Lieu_Dot_Cham.py", title="Xuất dữ liệu đợt chấm", icon="📦"),
         st.Page("pages/14_Kiem_Tra_Phan_Quyen.py", title="Kiểm tra phân quyền", icon="🔐"),
         st.Page("pages/15_Kiem_Thu_Hieu_Nang.py", title="Kiểm thử & Hiệu năng", icon="⚡"),
+    ],
+    "Dành Cho Sinh Viên": [
+        st.Page("pages/16_Cong_Sinh_Vien.py", title="Cổng tra cứu sinh viên", icon="🎓"),
     ]
 }
 
