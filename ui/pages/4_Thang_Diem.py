@@ -6,7 +6,15 @@ import pandas as pd
 from services.rubric_service import RubricService
 from services.assignment_service import AssignmentService
 
+<<<<<<< HEAD
 #st.set_page_config(page_title="Thiết Lập Thang Điểm", page_icon="⚖️", layout="wide")
+=======
+st.set_page_config(page_title="Thiết Lập Thang Điểm", page_icon="⚖️", layout="wide")
+
+from utils.auth_guard import enforce_auth
+enforce_auth()
+
+>>>>>>> 428383f8c554cdb7ef5bf40e04afe554c4c76539
 st.title("⚖️ Thiết Lập Thang Điểm & Trọng Số Từng Ý")
 
 assign_service = AssignmentService()

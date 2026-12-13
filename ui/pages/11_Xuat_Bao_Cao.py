@@ -4,7 +4,15 @@ import streamlit as st
 from services.assignment_service import AssignmentService
 from services.export_service import ExportService
 
+<<<<<<< HEAD
 #st.set_page_config(page_title="Xuất Bảng Điểm & Báo Cáo", page_icon="📥", layout="wide")
+=======
+st.set_page_config(page_title="Xuất Bảng Điểm & Báo Cáo", page_icon="📥", layout="wide")
+
+from utils.auth_guard import enforce_auth
+enforce_auth()
+
+>>>>>>> 428383f8c554cdb7ef5bf40e04afe554c4c76539
 st.title("📥 Xuất Bảng Điểm & Báo Cáo Tỷ Lệ Đạo Văn")
 
 assign_sv = AssignmentService()
