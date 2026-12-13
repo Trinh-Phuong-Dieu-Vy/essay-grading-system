@@ -6,16 +6,10 @@ sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "../..")
 import streamlit as st
 from services.assignment_service import AssignmentService
 from services.dashboard_service import DashboardService
-
-<<<<<<< HEAD
-#st.set_page_config(page_title="Dashboard Thống Kê", page_icon="📊", layout="wide")
-=======
-st.set_page_config(page_title="Dashboard Thống Kê", page_icon="📊", layout="wide")
-
 from utils.auth_guard import enforce_auth
+
 enforce_auth()
 
->>>>>>> 428383f8c554cdb7ef5bf40e04afe554c4c76539
 st.title("📊 Dashboard Thống Kê Phổ Điểm & Đạo Văn")
 
 assign_sv = AssignmentService()
