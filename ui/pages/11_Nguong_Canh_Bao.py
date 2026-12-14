@@ -7,11 +7,6 @@ import streamlit as st
 from services.assignment_service import AssignmentService
 from services.threshold_service import ThresholdService
 
-st.set_page_config(
-    page_title="Ngưỡng Cảnh Báo Đạo Văn",
-    page_icon="⚠️",
-    layout="wide",
-)
 
 st.title("Tùy Chỉnh Ngưỡng Cảnh Báo Đạo Văn")
 

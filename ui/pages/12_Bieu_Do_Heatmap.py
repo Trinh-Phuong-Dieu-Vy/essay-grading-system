@@ -7,7 +7,6 @@ import streamlit as st
 from services.assignment_service import AssignmentService
 from services.heatmap_service import HeatmapService
 
-st.set_page_config(page_title="Biểu Đồ Nhiệt Đạo Văn", page_icon="🔥", layout="wide")
 
 from utils.auth_guard import enforce_auth
 enforce_auth()
