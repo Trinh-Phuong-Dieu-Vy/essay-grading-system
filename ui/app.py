@@ -59,6 +59,7 @@ pages = {
     "Quản Lý Đề & Bài Làm": [
         st.Page("pages/2_Dot_Cham.py", title="Đợt chấm & Môn học", icon="📚"),
         st.Page("pages/3_De_Va_Dap_An.py", title="Đề thi & Đáp án mẫu", icon="📝"),
+        st.Page("pages/19_Nhan_Ban_De_Thi.py", title="Nhân bản đề thi & Rubric", icon="📋"),
         st.Page("pages/4_Thang_Diem.py", title="Cấu hình thang điểm", icon="⚖️"),
         st.Page("pages/5_Nop_Bai_Hang_Loat.py", title="Nộp bài hàng loạt", icon="📤"),
     ],
