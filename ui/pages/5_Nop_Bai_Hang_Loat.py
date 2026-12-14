@@ -6,15 +6,6 @@ from services.file_parser import extract_text_from_docx
 from services.submission_service import SubmissionService
 from services.assignment_service import AssignmentService
 
-<<<<<<< HEAD
-#st.set_page_config(page_title="Tải Bài Làm Hàng Loạt", page_icon="📂", layout="wide")
-=======
-st.set_page_config(page_title="Tải Bài Làm Hàng Loạt", page_icon="📂", layout="wide")
-
-from utils.auth_guard import enforce_auth
-enforce_auth()
-
->>>>>>> 428383f8c554cdb7ef5bf40e04afe554c4c76539
 st.title("📂 Tải Lên Hàng Loạt Bài Làm Tự Luận (.docx)")
 
 assign_service = AssignmentService()

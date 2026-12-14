@@ -4,7 +4,6 @@ import streamlit as st
 import pandas as pd
 from services.history_service import HistoryService
 
-#st.set_page_config(page_title="Tra Cứu & Lịch Sử Chấm", page_icon="🔎", layout="wide")
 st.title("🔎 Tra Cứu Bài Làm & Lịch Sử Đợt Chấm")
 
 history_sv = HistoryService()

@@ -4,7 +4,6 @@ sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "../..")
 import streamlit as st
 from services.auth_service import AuthService
 
-#st.set_page_config(page_title="Quản Lý Tài Khoản", page_icon="🔐")
 st.title("🔐 Quản Lý Tài Khoản Giảng Viên")
 
 auth = AuthService()
