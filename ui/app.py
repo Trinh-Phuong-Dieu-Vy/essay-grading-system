@@ -62,6 +62,7 @@ pages = {
         st.Page("pages/19_Nhan_Ban_De_Thi.py", title="Nhân bản đề thi & Rubric", icon="📋"),
         st.Page("pages/4_Thang_Diem.py", title="Cấu hình thang điểm", icon="⚖️"),
         st.Page("pages/5_Nop_Bai_Hang_Loat.py", title="Nộp bài hàng loạt", icon="📤"),
+        st.Page("pages/20_Nhan_Dien_OCR.py", title="Nhận diện ảnh & PDF (OCR)", icon="📷"),
     ],
     "Chấm Điểm & Đạo Văn": [
         st.Page("pages/7_Kiem_Tra_Dau_Vao.py", title="Kiểm tra file đầu vào", icon="🛡️"),
