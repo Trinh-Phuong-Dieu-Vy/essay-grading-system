@@ -27,3 +27,9 @@ class BackupService:
         cursor.close()
         conn.close()
         return json.dumps(backup_data, default=str, ensure_ascii=False, indent=2)
+    
+    def validate_backup_payload(self, raw_json: str):
+        data = json.loads(raw_json)
+        if not isinstance(data, dict) or "assignments" not in data:
+            raise ValueError("File sao lưu không đúng định dạng cấu trúc hệ thống!")
+        return {k: len(v) for k, v in data.items() if isinstance(v, list)}
