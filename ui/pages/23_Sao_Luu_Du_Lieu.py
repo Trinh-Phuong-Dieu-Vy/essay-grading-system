@@ -14,3 +14,15 @@ with tab1:
         json_str = svc.export_database_json()
         st.download_button("⬇️ Tải xuống file Backup (.json)", data=json_str, file_name="backup_grading_system.json", mime="application/json")
         st.success("✅ Đã đóng gói dữ liệu sao lưu thành công!")
+
+    
+with tab2:
+    up_file = st.file_uploader("Tải lên file sao lưu (.json) để kiểm tra và khôi phục:", type=["json"])
+    if up_file:
+        try:
+            content = up_file.read().decode("utf-8")
+            summary = svc.validate_backup_payload(content)
+            st.success("✅ File sao lưu hợp lệ! Thống kê bản ghi trong file:")
+            st.json(summary)
+        except Exception as e:
+            st.error(f"❌ Lỗi file sao lưu: {e}")
