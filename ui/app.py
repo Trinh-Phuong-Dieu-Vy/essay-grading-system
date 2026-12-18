@@ -71,6 +71,7 @@ pages = {
         st.Page("pages/12_Bieu_Do_Heatmap.py", title="Biểu đồ nhiệt Heatmap", icon="🔥"),
         st.Page("pages/8_Chi_Tiet_Cham_Diem.py", title="Chấm điểm tự động", icon="✍️"),
         st.Page("pages/15_Chinh_Sua_Diem.py", title="Chỉnh sửa điểm thủ công", icon="✏️"),
+        st.Page("pages/21_Xu_Ly_Phuc_Khao.py", title="Xử lý yêu cầu phúc khảo", icon="⚖️"),
         st.Page("pages/9_Lich_Su_Tra_Cuu.py", title="Lịch sử tra cứu", icon="🕒"),
         st.Page("pages/18_Doi_Chieu_Lien_Ky.py", title="Đối chiếu đạo văn liên kỳ", icon="🕰️"),
     ],
