@@ -12,3 +12,9 @@ with st.expander("➕ Ghi nhận thử một sự kiện kiểm thử", expanded
     if st.button("Ghi Log"):
         svc.log_action(st.session_state.get("user_name", "Admin"), act, det)
         st.success("✅ Đã ghi nhận vào nhật ký!")
+
+logs = svc.get_logs()
+if not logs:
+    st.info("Chưa có lịch sử hoạt động nào được ghi nhận.")
+else:
+    st.dataframe(logs, use_container_width=True)
