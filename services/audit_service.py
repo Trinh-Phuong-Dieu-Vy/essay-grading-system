@@ -15,3 +15,12 @@ class AuditService:
         cursor.close()
         conn.close()
         return True
+    
+    def get_logs(self, limit: int = 100):
+        conn = self.db.get_connection()
+        cursor = conn.cursor(dictionary=True)
+        cursor.execute("SELECT * FROM audit_logs ORDER BY created_at DESC LIMIT %s", (limit,))
+        rows = cursor.fetchall()
+        cursor.close()
+        conn.close()
+        return rows
