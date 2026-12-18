@@ -16,3 +16,16 @@ if not assignments:
 options = {f"#{a['id']} - {a['title']}": a["id"] for a in assignments}
 selected = st.selectbox("Chọn đề thi cần phân tích chất lượng:", list(options.keys()))
 df = ana_svc.analyze_class_weaknesses(options[selected])
+
+if df.empty:
+    st.info("Đề thi này chưa có bài làm nào được chấm điểm.")
+else:
+    st.subheader("Phổ điểm sinh viên")
+    # Dùng nhãn student_code - student_name để tránh trùng nếu lớp có 2 SV cùng tên
+    chart_df = df.copy()
+    chart_df["label"] = chart_df["student_code"].astype(str) + " - " + chart_df["student_name"].astype(str)
+    st.bar_chart(chart_df.set_index("label")["total_score"])
+
+    st.subheader("💡 Nhận định & Gợi ý ôn tập tự động")
+    for tip in ana_svc.generate_study_recommendations(df):
+        st.info(tip)
