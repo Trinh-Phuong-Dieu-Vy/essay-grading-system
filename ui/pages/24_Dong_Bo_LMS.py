@@ -22,3 +22,16 @@ with tab1:
             st.dataframe(df_sv, use_container_width=True)
         except Exception as e:
             st.error(f"❌ Lỗi định dạng file: {e}")
+with tab2:
+    assignments = assign_svc.get_all_assignments()
+    if assignments:
+        opts = {f"#{a['id']} - {a['title']}": a["id"] for a in assignments}
+        selected = st.selectbox("Chọn đề thi cần xuất bảng điểm lên LMS:", list(opts.keys()))
+        csv_bytes = lms_svc.export_lms_gradebook(opts[selected])
+        st.download_button(
+            "⬇️ Tải bảng điểm chuẩn LMS (.CSV)",
+            data=csv_bytes,
+            file_name=f"LMS_Gradebook_{opts[selected]}.csv",
+            mime="text/csv",
+            type="primary",
+        )
