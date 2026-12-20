@@ -29,7 +29,13 @@ class BackupService:
         return json.dumps(backup_data, default=str, ensure_ascii=False, indent=2)
     
     def validate_backup_payload(self, raw_json: str):
-        data = json.loads(raw_json)
+        if not raw_json or not raw_json.strip():
+            raise ValueError("File sao lưu bị rỗng!")
+        try:
+            data = json.loads(raw_json)
+        except json.JSONDecodeError:
+            raise ValueError("File không đúng chuẩn định dạng JSON!")
         if not isinstance(data, dict) or "assignments" not in data:
-            raise ValueError("File sao lưu không đúng định dạng cấu trúc hệ thống!")
+            raise ValueError("Thiếu cấu trúc bảng dữ liệu hệ thống trong file sao lưu!")
         return {k: len(v) for k, v in data.items() if isinstance(v, list)}
+
