@@ -82,6 +82,7 @@ pages = {
         st.Page("pages/13_Xuat_Du_Lieu_Dot_Cham.py", title="Xuất dữ liệu đợt chấm", icon="📦"),
         st.Page("pages/14_Kiem_Tra_Phan_Quyen.py", title="Kiểm tra phân quyền", icon="🔐"),
         st.Page("pages/24_Dong_Bo_LMS.py", title="Đồng bộ dữ liệu LMS", icon="🔄"),
+        st.Page("pages/23_Sao_Luu_Du_Lieu.py", title="Sao lưu & Khôi phục dữ liệu", icon="💾"),
         st.Page("pages/25_Nhat_Ky_He_Thong.py", title="Nhật ký hệ thống (Audit Log)", icon="📜"),
         st.Page("pages/15_Kiem_Thu_Hieu_Nang.py", title="Kiểm thử & Hiệu năng", icon="⚡"),
     ],
