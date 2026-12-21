@@ -18,3 +18,25 @@ Hệ thống hỗ trợ giảng viên tải lên bài làm tự luận và đáp
 | 4 | Trần Thị Quỳnh Giao | 25S1020026 | Xử lý tải lên & đọc dữ liệu file hàng loạt `.docx`, `.pdf`, `.txt` (`services/`) | @tranquynhgiao007-blip |
 | 5 | Võ Thị Lam Phương | 25S1020083 | Thiết lập thang điểm, trọng số từ khóa & giải thích chi tiết điểm (`services/`) | @Lamphuong211 |
 | 6 | Nguyễn Thị Thanh Hiền | 25S1020034 | Đăng ký, đăng nhập, quản lý tài khoản & Kiểm thử (`tests/`) | @Thanhhien07-th |
+## 4. Các chức năng chính của hệ thống (Hoàn thiện qua 5 Sprint)
+* **Quản lý Tài khoản & Phân quyền:** Đăng ký, đăng nhập giảng viên/sinh viên, kiểm soát phiên truy cập (`auth_guard`).
+* **Quản lý Đợt chấm & Đề thi:** Tạo môn học/đợt chấm, tải lên hoặc nhập trực tiếp đề thi, đáp án mẫu, nhân bản đề thi & Rubric từ kỳ cũ.
+* **Cấu hình Thang điểm (Rubric):** Thiết lập tiêu chí chấm, trọng số từ khóa và thang điểm chi tiết.
+* **Nộp bài đa định dạng & OCR:** Nộp hàng loạt file `.docx`, `.txt`, kiểm tra lỗi file đầu vào, trích xuất văn bản từ file `.pdf` và ảnh chụp bài làm (OCR).
+* **Phát hiện Đạo văn thông minh:** Đối chiếu nội bộ giữa các bài làm, đối chiếu chéo với kho bài làm kỳ trước, tùy chỉnh ngưỡng cảnh báo và vẽ biểu đồ ma trận nhiệt (Heatmap).
+* **Chấm điểm Tự động & Thủ công:** Chấm điểm tự động theo độ tương đồng ngữ nghĩa, hỗ trợ giảng viên hiệu chỉnh điểm số và nhận xét thủ công.
+* **Cổng Sinh viên & Phúc khảo:** Sinh viên tra cứu điểm số, báo cáo đạo văn cá nhân và gửi đơn phúc khảo; giảng viên duyệt và phản hồi phúc khảo trực tiếp.
+* **Báo cáo, Thống kê & Vận hành:** Dashboard trực quan, phân tích lỗ hổng kiến thức lớp học, gửi email kết quả hàng loạt, đồng bộ định dạng LMS, nhật ký hoạt động (Audit Log) và sao lưu/khôi phục dữ liệu.
+
+## 5. Hướng dẫn cài đặt và khởi chạy
+1. **Cài đặt thư viện cần thiết:**
+   ```bash
+   pip install -r requirements.txt
+   ```
+2. **Khởi tạo Cơ sở dữ liệu MySQL:**
+   * Khởi động Apache và MySQL trên XAMPP.
+   * Tạo database `plagiarism_grading` trên phpMyAdmin và chạy toàn bộ script trong file `database/schema.sql`.
+3. **Chạy ứng dụng Web:**
+   ```bash
+   streamlit run ui/app.py
+   ```
