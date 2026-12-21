@@ -29,7 +29,11 @@ if df_matrix.empty:
     st.info("Chưa có dữ liệu bài làm để vẽ ma trận nhiệt.")
 else:
     st.caption("Màu càng đỏ đậm thể hiện tỷ lệ tương đồng (%) giữa hai sinh viên càng cao.")
-    st.dataframe(
-        df_matrix.style.background_gradient(cmap="Reds", vmin=0, vmax=100).format("{:.1f}%"),
-        use_container_width=True,
-    )
+    try:
+        st.dataframe(
+            df_matrix.style.background_gradient(cmap="Reds", vmin=0, vmax=100),
+            use_container_width=True,
+        )
+    except ImportError:
+        st.warning("💡 Máy chưa cài thư viện matplotlib để tô màu gradient, đang hiển thị bảng ma trận tiêu chuẩn:")
+        st.dataframe(df_matrix, use_container_width=True)
