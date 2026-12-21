@@ -17,4 +17,8 @@ logs = svc.get_logs()
 if not logs:
     st.info("Chưa có lịch sử hoạt động nào được ghi nhận.")
 else:
+    keyword = st.text_input("🔍 Lọc nhanh nhật ký theo tên người dùng hoặc hành động:", placeholder="Nhập từ khóa...")
+    if keyword.strip():
+        kw = keyword.strip().lower()
+        logs = [l for l in logs if kw in str(l.get("user_name", "")).lower() or kw in str(l.get("action", "")).lower()]
     st.dataframe(logs, use_container_width=True)
