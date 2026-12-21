@@ -14,6 +14,17 @@ tab1, tab2 = st.tabs(["1️⃣ Nhập danh sách SV từ LMS", "2️⃣ Xuất b
 
 with tab1:
     st.caption("File CSV cần có 2 cột tiêu đề: `student_code`, `student_name`")
+    sample_csv = (
+        "student_code,student_name\n"
+        "22T102001,Nguyễn Văn An\n"
+        "22T102002,Trần Thị Bình\n"
+    ).encode("utf-8-sig")
+    st.download_button(
+        "📄 Tải file CSV danh sách mẫu chuẩn LMS",
+        data=sample_csv,
+        file_name="mau_danh_sach_lms.csv",
+        mime="text/csv",
+    )
     lms_file = st.file_uploader("Tải lên danh sách sinh viên xuất từ LMS (.csv):", type=["csv"])
     if lms_file:
         try:
