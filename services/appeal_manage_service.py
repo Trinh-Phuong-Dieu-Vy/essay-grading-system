@@ -1,4 +1,5 @@
 from database.db_helper import DbHelper
+from services.audit_service import AuditService
 
 class AppealManageService:
     def __init__(self):
@@ -38,3 +39,5 @@ class AppealManageService:
         cursor.close()
         conn.close()
         return True
+        audit = AuditService()
+        audit.log_action("Giảng viên", f"Xử lý đơn phúc khảo #{appeal_id}", f"Trạng thái: {status}, Điểm mới: {new_score}")
