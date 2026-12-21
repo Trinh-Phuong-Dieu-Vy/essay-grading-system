@@ -10,21 +10,63 @@ st.set_page_config(
 # --- 1. CSS LÀM ĐẸP THANH SIDEBAR & MENU ---
 st.markdown("""
     <style>
-    /* Nền sidebar hiện đại */
+    /* 1. Phông chữ & Nền tổng thể sạch sẽ */
+    html, body, [class*="css"] {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    /* 2. Tiêu đề chính các trang có gạch chân nhấn màu */
+    h1 {
+        color: #0F172A !important;
+        font-weight: 800 !important;
+        letter-spacing: -0.02em;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #E2E8F0;
+        margin-bottom: 18px !important;
+    }
+    /* 3. Nút bấm chính (Primary Button) chuyển sắc & nổi khối */
+    button[kind="primary"] {
+        background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%) !important;
+        border: none !important;
+        border-radius: 10px !important;
+        padding: 0.55rem 1.25rem !important;
+        font-weight: 600 !important;
+        box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25) !important;
+        transition: all 0.2s ease !important;
+    }
+    button[kind="primary"]:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35) !important;
+    }
+    /* 4. Làm đẹp thanh Tabs ngang */
+    button[data-baseweb="tab"] {
+        font-weight: 600 !important;
+        font-size: 0.95rem !important;
+        padding: 10px 18px !important;
+        border-radius: 8px 8px 0 0 !important;
+    }
+    button[data-baseweb="tab"][aria-selected="true"] {
+        color: #2563EB !important;
+        background-color: #EFF6FF !important;
+    }
+    /* 5. Bảng dữ liệu & Khung viền bo góc mềm mại */
+    div[data-testid="stDataFrame"], div[data-testid="stVerticalBlockBorderWrapper"] {
+        border-radius: 12px !important;
+        box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04) !important;
+        background-color: #FFFFFF;
+    }
+    /* 6. Giữ nguyên CSS Sidebar đẹp mắt của bạn */
     section[data-testid="stSidebar"] {
-        background-color: #F1F5F9;
+        background-color: #F8FAFC;
         border-right: 1px solid #E2E8F0;
     }
-    /* Tiêu đề các nhóm menu */
     section[data-testid="stSidebar"] [data-testid="stNavSectionHeader"] {
         font-weight: 700;
         color: #1E3A8A;
-        font-size: 0.85rem;
+        font-size: 0.82rem;
         text-transform: uppercase;
-        letter-spacing: 0.04em;
-        margin-top: 12px;
+        letter-spacing: 0.05em;
+        margin-top: 14px;
     }
-    /* Hiệu ứng bo góc & hover cho từng mục menu */
     section[data-testid="stSidebar"] a[data-testid="stSidebarNavLink"] {
         border-radius: 8px;
         margin: 2px 8px;
@@ -35,12 +77,11 @@ st.markdown("""
         background-color: #DBEAFE;
         color: #1D4ED8;
     }
-    /* Mục đang được chọn */
     section[data-testid="stSidebar"] a[data-testid="stSidebarNavLink"][aria-current="page"] {
-        background-color: #2563EB;
+        background: linear-gradient(90deg, #2563EB 0%, #3B82F6 100%);
         color: #FFFFFF !important;
         font-weight: 600;
-        box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25);
+        box-shadow: 0 3px 8px rgba(37, 99, 235, 0.28);
     }
     section[data-testid="stSidebar"] a[data-testid="stSidebarNavLink"][aria-current="page"] span {
         color: #FFFFFF !important;
@@ -92,5 +133,5 @@ pages = {
     ]
 }
 
-pg = st.navigation(pages)
+pg = st.navigation(pages, position="top")
 pg.run()
