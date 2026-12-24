@@ -47,3 +47,6 @@ Thư mục `sample_data/` đã chuẩn bị sẵn bộ dữ liệu chuẩn để
 2. **Nộp bài & Quét đạo văn:** Vào mục **Nộp bài hàng loạt**, chọn cùng lúc 3 file `.docx` (`22T102001` đến `22T102003`), sau đó kiểm tra kết quả cảnh báo trùng lặp tại **Biểu đồ nhiệt Heatmap** và điểm số tại **Chấm điểm tự động**.
 3. **Kiểm thử OCR:** Vào mục **Nhận diện ảnh & PDF (OCR)**, tải lên ảnh `22T102004_Bai_Chup_OCR.png`.
 4. **Kiểm thử đồng bộ LMS:** Vào mục **Đồng bộ dữ liệu LMS**, tải lên file `Danh_Sach_SV_Chuan_LMS.csv`.
+
+## 7. Tài liệu báo cáo tổng kết dự án
+* Chi tiết phân công từng Sprint, đánh giá tỷ lệ đóng góp cá nhân và tổng kết quy trình Scrum xem tại: [Báo Cáo Tổng Kết Dự Án](docs/Bao_Cao_Tong_Ket_Du_An.md)
