@@ -2,7 +2,7 @@
 
 **Môn học:** Công nghệ Phần mềm  
 **Tên dự án:** Hệ thống Kiểm tra Đạo văn và Chấm điểm Tự luận Tự động  
-**Kho mã nguồn (GitHub):** https://github.com  
+**Kho mã nguồn (GitHub):** https://github.com/Trinh-Phuong-Dieu-Vy/essay-grading-system  
 **Công cụ quản lý tiến độ:** Atlassian Jira (`SCRUM Sprint 1` – `SCRUM Sprint 5`)  
 
 ---
