@@ -1,52 +1,41 @@
-# Dự án: Hệ thống Kiểm tra đạo văn và Chấm điểm tự luận tự động
+# Hệ Thống Kiểm Tra Đạo Văn Và Chấm Điểm Tự Luận Tự Động
 
-## 1. Giới thiệu đề tài
-Hệ thống hỗ trợ giảng viên tải lên bài làm tự luận và đáp án mẫu, tự động chuẩn hóa văn bản tiếng Việt, phát hiện tỷ lệ trùng lặp (đạo văn) và gợi ý chấm điểm tự luận dựa trên độ tương đồng ngữ nghĩa.
+## Giới thiệu
 
-## 2. Công nghệ & Kiến trúc hệ thống
-- **Ngôn ngữ & Backend:** Python 3.x
-- **Cơ sở dữ liệu:** MySQL
-- **Kiến trúc:** Layered Architecture (4 tầng: `ui/`, `services/`, `models/`, `database/`)
+- Nhóm: 04
+- Đề tài: Hệ thống Kiểm tra Đạo văn và Chấm điểm Tự luận Tự động
+- Mô tả: Phần mềm hỗ trợ giảng viên tự động hóa quy trình kiểm tra sao chép bài làm và chấm điểm tự luận theo thang điểm (Rubric). Hệ thống phục vụ giảng viên và sinh viên các môn học tự luận, giải quyết tình trạng chấm thủ công tốn thời gian và thiếu nhất quán. Các chức năng chính gồm: quản lý đợt chấm/đề thi, nhận diện văn bản từ PDF/ảnh (OCR), phát hiện đạo văn nội bộ và liên kỳ (Heatmap), chấm điểm tự động kèm giải thích, cổng tra cứu/phúc khảo cho sinh viên, đồng bộ LMS và nhật ký giám sát (Audit Log).
+- Công nghệ: Python 3.8+, Streamlit, MySQL, python-docx, pypdf, Pillow, pandas, openpyxl, reportlab
+- Link Jira: https://vyveovon2007.atlassian.net/jira/software/projects/SCRUM/boards/1
 
-## 3. Danh sách thành viên nhóm (6 thành viên)
+## Cài đặt và chạy
 
-| STT | Họ và Tên | Mã Sinh Viên | Vai trò / Phụ trách chính | Tài khoản GitHub |
-| :---: | :--- | :--- | :--- | :--- |
-| 1 | Trịnh Phương Diệu Vy | 25S1020117 | Nhóm trưởng – Quản lý dự án & Lõi AI/CSDL | @Trinh-Phuong-Dieu-Vy |
-| 2 | Tăng Thị Thúy Hằng | 25S1020031 | Kiến trúc hệ thống & Giao diện (`ui/`) | @thuyhang72883-svg |
-| 3 | Nguyễn Đăng Thanh Huyền | 25S1020048 | Xử lý Model & Dữ liệu (`models/`, `database/`) | @thanhhuyn106-pixel |
-| 4 | Trần Thị Quỳnh Giao | 25S1020026 | Xử lý tải lên & đọc dữ liệu file hàng loạt `.docx`, `.pdf`, `.txt` (`services/`) | @tranquynhgiao007-blip |
-| 5 | Võ Thị Lam Phương | 25S1020083 | Thiết lập thang điểm, trọng số từ khóa & giải thích chi tiết điểm (`services/`) | @Lamphuong211 |
-| 6 | Nguyễn Thị Thanh Hiền | 25S1020034 | Đăng ký, đăng nhập, quản lý tài khoản & Kiểm thử (`tests/`) | @Thanhhien07-th |
-## 4. Các chức năng chính của hệ thống (Hoàn thiện qua 5 Sprint)
-* **Quản lý Tài khoản & Phân quyền:** Đăng ký, đăng nhập giảng viên/sinh viên, kiểm soát phiên truy cập (`auth_guard`).
-* **Quản lý Đợt chấm & Đề thi:** Tạo môn học/đợt chấm, tải lên hoặc nhập trực tiếp đề thi, đáp án mẫu, nhân bản đề thi & Rubric từ kỳ cũ.
-* **Cấu hình Thang điểm (Rubric):** Thiết lập tiêu chí chấm, trọng số từ khóa và thang điểm chi tiết.
-* **Nộp bài đa định dạng & OCR:** Nộp hàng loạt file `.docx`, `.txt`, kiểm tra lỗi file đầu vào, trích xuất văn bản từ file `.pdf` và ảnh chụp bài làm (OCR).
-* **Phát hiện Đạo văn thông minh:** Đối chiếu nội bộ giữa các bài làm, đối chiếu chéo với kho bài làm kỳ trước, tùy chỉnh ngưỡng cảnh báo và vẽ biểu đồ ma trận nhiệt (Heatmap).
-* **Chấm điểm Tự động & Thủ công:** Chấm điểm tự động theo độ tương đồng ngữ nghĩa, hỗ trợ giảng viên hiệu chỉnh điểm số và nhận xét thủ công.
-* **Cổng Sinh viên & Phúc khảo:** Sinh viên tra cứu điểm số, báo cáo đạo văn cá nhân và gửi đơn phúc khảo; giảng viên duyệt và phản hồi phúc khảo trực tiếp.
-* **Báo cáo, Thống kê & Vận hành:** Dashboard trực quan, phân tích lỗ hổng kiến thức lớp học, gửi email kết quả hàng loạt, đồng bộ định dạng LMS, nhật ký hoạt động (Audit Log) và sao lưu/khôi phục dữ liệu.
+1. Yêu cầu: Python 3.8 trở lên, MySQL Server (XAMPP)
+2. Cài thư viện: `pip install -r requirements.txt`
+3. Tạo cơ sở dữ liệu: Tạo database tên `plagiarism_grading` trên phpMyAdmin và chạy toàn bộ script trong file `database/schema.sql`
+4. Chạy chương trình: `streamlit run ui/app.py`
+5. Tài khoản dùng thử: Đăng ký trực tiếp tại trang **Tài khoản giảng viên** trên giao diện ứng dụng (hoặc dùng dữ liệu mẫu trong thư mục `sample_data/`)
 
-## 5. Hướng dẫn cài đặt và khởi chạy
-1. **Cài đặt thư viện cần thiết:**
-   ```bash
-   pip install -r requirements.txt
-   ```
-2. **Khởi tạo Cơ sở dữ liệu MySQL:**
-   * Khởi động Apache và MySQL trên XAMPP.
-   * Tạo database `plagiarism_grading` trên phpMyAdmin và chạy toàn bộ script trong file `database/schema.sql`.
-3. **Chạy ứng dụng Web:**
-   ```bash
-   streamlit run ui/app.py
-   ```
+## Thành viên
 
-## 6. Hướng dẫn kiểm thử nhanh với dữ liệu mẫu (`sample_data/`)
-Thư mục `sample_data/` đã chuẩn bị sẵn bộ dữ liệu chuẩn để giảng viên trải nghiệm toàn bộ luồng nghiệp vụ:
-1. **Tạo đề thi:** Vào mục **Đề thi & Đáp án mẫu**, tải lên file `1_De_Thi_Va_Dap_An_Mau.docx`.
-2. **Nộp bài & Quét đạo văn:** Vào mục **Nộp bài hàng loạt**, chọn cùng lúc 3 file `.docx` (`22T102001` đến `22T102003`), sau đó kiểm tra kết quả cảnh báo trùng lặp tại **Biểu đồ nhiệt Heatmap** và điểm số tại **Chấm điểm tự động**.
-3. **Kiểm thử OCR:** Vào mục **Nhận diện ảnh & PDF (OCR)**, tải lên ảnh `22T102004_Bai_Chup_OCR.png`.
-4. **Kiểm thử đồng bộ LMS:** Vào mục **Đồng bộ dữ liệu LMS**, tải lên file `Danh_Sach_SV_Chuan_LMS.csv`.
+| Mã SV | Họ và tên | GitHub | Email commit | Vai trò |
+|---|---|---|---|---|
+| 25S1020117 | Trịnh Phương Diệu Vy | Trinh-Phuong-Dieu-Vy | vyveovon2007@gmail.com | Nhóm trưởng |
+| 25S1020031 | Tăng Thị Thúy Hằng | thuyhang72883-svg | thuyhang72883@gmail.com | Thành viên |
+| 25S1020048 | Nguyễn Đăng Thanh Huyền | thanhhuyn106-pixel | thanhhuyn106@gmail.com | Thành viên |
+| 25S1020026 | Trần Thị Quỳnh Giao | tranquynhgiao007-blip | Tranquynhgiao007@gmail.com, tranquynhgiao007@gmail.com | Thành viên |
+| 25S1020083 | Võ Thị Lam Phương | Lamphuong211 | vothilamphuong.tn210107@gmail.com | Thành viên |
+| 25S1020034 | Nguyễn Thị Thanh Hiền | Thanhhien07-th | ntthanhien07@gmail.com | Thành viên |
 
-## 7. Tài liệu báo cáo tổng kết dự án
-* Chi tiết phân công từng Sprint, đánh giá tỷ lệ đóng góp cá nhân và tổng kết quy trình Scrum xem tại: [Báo Cáo Tổng Kết Dự Án](docs/Bao_Cao_Tong_Ket_Du_An.md)
+## Phân công và đóng góp
+
+| Mã SV | Họ và tên | Nhiệm vụ chính | PR tiêu biểu | Đóng góp (%) |
+|---|---|---|---|---|
+| 25S1020117 | Trịnh Phương Diệu Vy | Thiết kế kiến trúc 4 tầng, CSDL, lõi đối chiếu đạo văn, nhận diện OCR, kiểm thử E2E & tích hợp (SCRUM-5, 19, 20, 31, 42, 43) | #29, #35, #41 | 100 |
+| 25S1020031 | Tăng Thị Thúy Hằng | Thiết kế giao diện Dashboard, quản lý đề thi, cổng tra cứu SV & phân tích lỗ hổng (SCRUM-16, 24, 28, 33, 38, 45) | #34, #37, #44 | 85 |
+| 25S1020048 | Nguyễn Đăng Thanh Huyền | Xây dựng tầng dữ liệu, xuất báo cáo, gửi đơn phúc khảo & đồng bộ LMS (SCRUM-13, 18, 25, 34, 39, 47) | #26, #36, #46 | 85 |
+| 25S1020026 | Trần Thị Quỳnh Giao | Nộp bài hàng loạt, kiểm tra đầu vào, đối chiếu đạo văn liên kỳ & sao lưu CSDL (SCRUM-14, 26, 29, 35, 40, 46) | #30, #38, #42 | 80 |
+| 25S1020083 | Võ Thị Lam Phương | Thiết lập Rubric, giải thích điểm chi tiết, sửa điểm thủ công & duyệt phúc khảo (SCRUM-15, 17, 22, 32, 37, 44) | #25, #39, #45 | 80 |
+| 25S1020034 | Nguyễn Thị Thanh Hiền | Đăng ký/đăng nhập phân quyền, biểu đồ Heatmap, nhân bản đề, Audit Log & Unit Test (SCRUM-12, 27, 30, 36, 41, 48) | #33, #40, #43 | 80 |
+
+Ghi chú: Không có.
